@@ -1,0 +1,8 @@
+#******* mariadb table wise data count *************
+#===================================================
+#Compare both database table data counts:
+
+select concat('select * from (',group_concat(concat('select ', quote(db_hris_robi_prod), ' db_hris_robi_prod, ', quote(tablename),' tablename, ' 'count(1) "rowcount" ','from ', db_hris_robi_prod, '.', tablename) separator ' union '), ') t order by 3 desc') into @sql from (select table_schema db_hris_robi_prod, table_name tablename from information_schema.tables where table_schema in ('db_hris_robi_prod')) t;
+
+-- Execute @sql
+prepare s from @sql; execute s; deallocate prepare
